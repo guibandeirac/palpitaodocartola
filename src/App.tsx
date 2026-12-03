@@ -11,6 +11,7 @@ import Copa from "./pages/Copa";
 import SerieA from "./pages/SerieA";
 import Titulos from "./pages/Titulos";
 import Clube from "./pages/Clube";
+import Pesquisa2027 from "./pages/Pesquisa2027";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -43,6 +44,7 @@ const App = () => (
           <Route path="/copa/parciais" element={<Navigate to="/copa" replace />} />
           <Route path="/titulos" element={<Titulos />} />
           <Route path="/clubes/:slug" element={<Clube />} />
+          <Route path="/pesquisa-2027" element={<Pesquisa2027 />} />
           <Route path="/admin" element={<Admin />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

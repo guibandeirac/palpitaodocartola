@@ -13,6 +13,7 @@ import { AdminCopaPlayoffs } from "@/components/admin/AdminCopaPlayoffs";
 import { AdminLogin } from "@/components/admin/AdminLogin";
 import { AdminResumoSerieB } from "@/components/admin/AdminResumoSerieB";
 import { AdminResumoCopa } from "@/components/admin/AdminResumoCopa";
+import { AdminPesquisa2027 } from "@/components/admin/AdminPesquisa2027";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Trophy, ArrowLeft, Calendar, Swords, RefreshCw, Users, LogOut, Calculator, Loader2, FileDown } from "lucide-react";
@@ -20,7 +21,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Serie } from "@/lib/classificacao";
 
 type AuthState = "loading" | "unauthenticated" | "authenticated";
-type Competicao = "serie-a" | "serie-b" | "copa";
+type Competicao = "serie-a" | "serie-b" | "copa" | "pesquisa";
 
 const COMPETICAO_CONFIG: Record<
   Competicao,
@@ -43,6 +44,12 @@ const COMPETICAO_CONFIG: Record<
     emoji: "🏅",
     activeClass: "bg-blue-600 hover:bg-blue-700",
     iconColor: "text-blue-400",
+  },
+  pesquisa: {
+    label: "Pesquisa 2027",
+    emoji: "📋",
+    activeClass: "bg-purple-600 hover:bg-purple-700",
+    iconColor: "text-purple-400",
   },
 };
 
@@ -305,6 +312,7 @@ const Admin = () => {
         {competicao === "serie-a" && <SerieTabs serie="A" />}
         {competicao === "serie-b" && <SerieTabs serie="B" />}
         {competicao === "copa" && <CopaTabs />}
+        {competicao === "pesquisa" && <AdminPesquisa2027 />}
       </main>
     </div>
   );

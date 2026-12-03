@@ -584,6 +584,33 @@ export type Database = {
           },
         ]
       }
+      pesquisa_2027_respostas: {
+        Row: {
+          adm_destaque: string | null
+          clube: string | null
+          created_at: string
+          id: string
+          nome: string
+          respostas: Json
+        }
+        Insert: {
+          adm_destaque?: string | null
+          clube?: string | null
+          created_at?: string
+          id?: string
+          nome: string
+          respostas?: Json
+        }
+        Update: {
+          adm_destaque?: string | null
+          clube?: string | null
+          created_at?: string
+          id?: string
+          nome?: string
+          respostas?: Json
+        }
+        Relationships: []
+      }
       rodadas: {
         Row: {
           created_at: string | null

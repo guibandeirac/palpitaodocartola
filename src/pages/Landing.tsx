@@ -1,9 +1,10 @@
-import { Crown, ChevronRight } from "lucide-react";
+import { Crown, ChevronRight, ClipboardList } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Footer } from "@/components/Footer";
 import { LOGO_GRUPO } from "@/components/CompeticaoIcone";
 import { useEquipes } from "@/hooks/useEquipes";
 import { TITULOS, galeriaClubes, galeriaJogadores } from "@/data/titulos";
+import { pesquisaAberta } from "@/data/pesquisa2027";
 
 const competitions = [
   {
@@ -74,6 +75,25 @@ const Landing = () => {
 
       {/* Main */}
       <main className="container mx-auto px-4 py-12 flex-1 flex flex-col items-center justify-center gap-8">
+        {pesquisaAberta() && (
+          <Link
+            to="/pesquisa-2027"
+            className="group max-w-5xl w-full rounded-xl border border-purple-500/40 bg-gradient-to-r from-purple-500/15 via-card to-card p-5 flex items-center gap-4 transition-all duration-300 hover:border-purple-500/70 hover:shadow-[0_0_30px_-5px_hsl(271_91%_65%/0.25)]"
+          >
+            <ClipboardList className="h-10 w-10 shrink-0 text-purple-400" />
+            <div className="flex-1">
+              <h2 className="text-lg sm:text-xl font-bold text-foreground transition-colors group-hover:text-purple-400">
+                Pesquisa Palpitão 2027
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                Avalie 2026, vote no ADM destaque e ajude a montar a próxima temporada.
+              </p>
+            </div>
+            <span className="hidden sm:flex items-center gap-1 text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors group-hover:text-purple-400">
+              Responder <ChevronRight className="h-4 w-4" />
+            </span>
+          </Link>
+        )}
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl w-full">
           {competitions.map((comp) => (
             <Link
