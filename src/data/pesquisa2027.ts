@@ -17,7 +17,7 @@ export const ADMS: string[] = [
 ].sort((a, b) => a.localeCompare(b, "pt-BR"));
 
 /** Data/hora de fechamento (horário de Brasília). null = aberta sem prazo. */
-export const PESQUISA_FECHA_EM: string | null = null; // ex.: "2027-01-31T23:59:00-03:00"
+export const PESQUISA_FECHA_EM: string | null = "2026-12-17T00:00:00-03:00"; // encerrada
 
 export function pesquisaAberta(agora = new Date()) {
   return !PESQUISA_FECHA_EM || agora < new Date(PESQUISA_FECHA_EM);
